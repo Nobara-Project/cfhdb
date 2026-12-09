@@ -2,8 +2,8 @@
     "profiles": [
       {
         "codename": "nv-nvp-open.nobaraproject.org",
-        "i18n_desc": "NVIDIA Graphics drivers for Linux (Production) (620.70.06) (Recommended)",
-        "i18n_desc[en_US]": "NVIDIA Graphics drivers for Linux (Production) (620.70.06) (Recommended)",
+        "i18n_desc": "NVIDIA Graphics drivers for Linux (Production) (620.85.02) (Recommended)",
+        "i18n_desc[en_US]": "NVIDIA Graphics drivers for Linux (Production) (620.85.02) (Recommended)",
         "icon_name": "nvidia",
         "license": "Proprietary",
         "class_ids": ["0300", "0302", "0380"],
@@ -182,6 +182,26 @@
         "experimental": false,
         "removable": true,
         "priority": 99
+      },
+      {
+        "codename": "r8125",
+        "i18n_desc": "Realtek's own driver for RTL8125 2.5 Gigabit Ethernet, an alternative to the kernel's r8169",
+        "i18n_desc[en_US]": "Realtek's own driver for RTL8125 2.5 Gigabit Ethernet, an alternative to the kernel's r8169",
+        "icon_name": "network-wired",
+        "license": "GPL-2.0-or-later",
+        "class_ids": ["0200"],
+        "vendor_ids": ["10ec"],
+        "device_ids": ["8125", "8162", "9151", "3000"],
+        "blacklisted_class_ids": [],
+        "blacklisted_vendor_ids": [],
+        "blacklisted_device_ids": [],
+        "packages": "Option::is_none",
+        "check_script": "rpm -q dkms-r8125",
+        "install_script": "dnf install -y dkms-r8125 && if [ -x /usr/bin/nobara-eac-kmods ]; then /usr/bin/nobara-eac-kmods || true; fi",
+        "remove_script": "dnf remove -y dkms-r8125",
+        "experimental": false,
+        "removable": true,
+        "priority": 20
       }
     ]
   }
